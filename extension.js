@@ -32,8 +32,9 @@ export default class CopyQPaste extends Extension {
             null, 'io.github.pszemraj.CopyQ', 'Paste', '/io/github/pszemraj/CopyQ',
             null, Gio.DBusSignalFlags.NONE, () => {
                 const now = GLib.get_monotonic_time();
+                // Large PNGs can take several seconds to reach the paste hook.
                 if (!target || target !== global.display.focus_window ||
-                    now - returnedAt > GLib.TIME_SPAN_SECOND)
+                    now - returnedAt > 5 * GLib.TIME_SPAN_SECOND)
                     return;
                 target = null;
                 this._keyboard.notify_keyval(now, Clutter.KEY_Control_L, Clutter.KeyState.PRESSED);
