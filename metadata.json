@@ -1,0 +1,6 @@
+{
+  "uuid": "copyq-gnome-paste@pszemraj.github.io",
+  "name": "CopyQ GNOME Paste",
+  "description": "Send Ctrl+V when a CopyQ selection returns focus to the original window.",
+  "shell-version": ["51"]
+}
