@@ -18,6 +18,9 @@ export default class CopyQPaste extends Extension {
         let returnedAt = 0;
         this._focusId = global.display.connect('notify::focus-window', () => {
             const current = global.display.focus_window;
+            // XWayland can briefly clear focus as the popup opens.
+            if (!current)
+                return;
             if (isCopyQ(current))
                 target = previous;
             else if (isCopyQ(previous) && current === target)
