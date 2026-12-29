@@ -4,20 +4,29 @@ Select an image or text in CopyQ and GNOME sends **Ctrl+V** to the window you ca
 
 ## Install
 
-Use GNOME Shell 51 on Wayland, a running CopyQ 16 instance under XWayland (`QT_QPA_PLATFORM=xcb`), and `gdbus`. Keep your existing menu shortcut. Run the following once from this repository with no other CopyQ script overriding `paste()`.
+Use GNOME Shell 51 on Wayland, a running CopyQ 16 instance under XWayland (`QT_QPA_PLATFORM=xcb`), and `gdbus`. Keep your existing menu shortcut. Make sure no other CopyQ script overrides `paste()`.
+
+Download the `.shell-extension.zip` from the [latest release](https://github.com/pszemraj/copyq-gnome-paste/releases/latest). Run this in the download directory.
+
+```sh
+gnome-extensions install copyq-gnome-paste@pszemraj.github.io.shell-extension.zip
+```
+
+If installing from a source checkout, use this command instead.
 
 ```sh
 uuid=copyq-gnome-paste@pszemraj.github.io
-install -Dm644 -t "$HOME/.local/share/gnome-shell/extensions/$uuid" metadata.json extension.js
+install -Dm644 -t "${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/$uuid" metadata.json extension.js copyq.ini
 ```
 
-Save your work and log out and back in, or reboot, so GNOME discovers the extension. Then run these commands from the repository.
+Save your work and log out and back in, or reboot, so GNOME discovers the extension. Then run these commands once to enable it and import the CopyQ script.
 
 ```sh
 gnome-extensions enable copyq-gnome-paste@pszemraj.github.io
 gnome-extensions info copyq-gnome-paste@pszemraj.github.io
 copyq config tray_item_paste true
-copyq eval 'setCommands(commands().concat(importCommands(str(input()))))' < copyq.ini
+copyq eval 'setCommands(commands().concat(importCommands(str(input()))))' \
+  < "${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/copyq-gnome-paste@pszemraj.github.io/copyq.ini"
 ```
 
 ## Try it
